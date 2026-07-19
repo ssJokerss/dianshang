@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dianshang-douyin-hub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: DOUYIN_APP_KEY
+        sync: false
+      - key: DOUYIN_APP_SECRET
+        sync: false
+      - key: DOUYIN_GATEWAY
+        value: https://openapi-fxg.jinritemai.com/gateway

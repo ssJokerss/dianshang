@@ -1,0 +1,18 @@
+{
+  "name": "dianshang-douyin-hub",
+  "version": "1.0.0",
+  "description": "抖音小店数据整合平台：对接抖音开放平台 API，将商品与订单数据落库，并提供可视化看板，可一键发布到线上。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "sql.js": "^1.10.3"
+  }
+}

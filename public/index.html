@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抖音小店数据整合平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛍️ 抖音小店数据整合平台</div>
+    <div id="connState" class="conn">连接中…</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">概览</button>
+    <button class="tab" data-tab="products">商品</button>
+    <button class="tab" data-tab="orders">订单</button>
+    <button class="tab" data-tab="sync">数据同步</button>
+    <button class="tab" data-tab="settings">设置</button>
+  </nav>
+
+  <main class="content">
+    <!-- 概览 -->
+    <section id="overview" class="panel active">
+      <div class="cards">
+        <div class="card"><div class="num" id="statProducts">-</div><div class="label">商品数</div></div>
+        <div class="card"><div class="num" id="statOrders">-</div><div class="label">订单数</div></div>
+        <div class="card"><div class="num" id="statRevenue">-</div><div class="label">成交额(¥)</div></div>
+      </div>
+      <h3>订单状态分布</h3>
+      <div id="statusChart" class="chart"></div>
+      <h3>最近同步记录</h3>
+      <table id="syncTable"><thead><tr><th>类型</th><th>数量</th><th>状态</th><th>说明</th><th>时间</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <!-- 商品 -->
+    <section id="products" class="panel">
+      <div class="toolbar">
+        <input id="productSearch" placeholder="搜索商品名 / ID" />
+        <button id="productSearchBtn">搜索</button>
+      </div>
+      <table id="productTable"><thead><tr><th>商品ID</th><th>名称</th><th>价格</th><th>库存</th><th>状态</th><th>来源</th></tr></thead><tbody></tbody></table>
+      <div id="productPager" class="pager"></div>
+    </section>
+
+    <!-- 订单 -->
+    <section id="orders" class="panel">
+      <div class="toolbar">
+        <select id="orderStatus"><option value="">全部状态</option></select>
+        <button id="orderFilterBtn">筛选</button>
+      </div>
+      <table id="orderTable"><thead><tr><th>订单ID</th><th>商品</th><th>数量</th><th>金额</th><th>买家</th><th>状态</th><th>下单时间</th></tr></thead><tbody></tbody></table>
+      <div id="orderPager" class="pager"></div>
+    </section>
+
+    <!-- 同步 -->
+    <section id="sync" class="panel">
+      <div class="sync-actions">
+        <button id="syncProducts">同步商品</button>
+        <button id="syncOrders">同步订单</button>
+        <button id="syncAll" class="primary">同步全部</button>
+      </div>
+      <div id="syncResult" class="result"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section id="settings" class="panel">
+      <div id="configInfo" class="config"></div>
+      <h3>手动导入商品</h3>
+      <p class="hint">粘贴 JSON 数组，字段：product_id, name, price, stock, img, status</p>
+      <textarea id="importJson" placeholder='[{"product_id":"x1","name":"示例商品","price":99.9,"stock":10,"status":"on_sale"}]'></textarea>
+      <button id="importBtn">导入</button>
+      <div id="importResult" class="result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
